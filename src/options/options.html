@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>WhatsApp Web Utils settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>WhatsApp Web Utils</h1>
+
+      <form id="form">
+        <h2>Voice message summaries</h2>
+
+        <label for="provider">Service</label>
+        <select id="provider">
+          <option value="groq">Groq</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+
+        <section data-provider="groq">
+          <p>
+            The free plan allows about 100 messages and 2 hours of audio per
+            day, and does not keep your audio by default.
+            <a href="https://console.groq.com/keys" target="_blank"
+              >Create a Groq key</a
+            >
+          </p>
+
+          <label for="groq-key">API key</label>
+          <input id="groq-key" type="password" autocomplete="off" />
+
+          <details>
+            <summary>Models</summary>
+            <label for="groq-model">Transcription</label>
+            <input id="groq-model" spellcheck="false" />
+            <label for="groq-summary-model">Summary</label>
+            <input id="groq-summary-model" spellcheck="false" />
+          </details>
+        </section>
+
+        <section data-provider="gemini">
+          <p>
+            On the free tier, Google uses what you send to improve its products.
+            That does not apply to keys with billing, which the monthly credits
+            of Google AI Pro can pay for.
+            <a href="https://aistudio.google.com/apikey" target="_blank"
+              >Create a Gemini key</a
+            >
+          </p>
+
+          <label for="gemini-key">API key</label>
+          <input id="gemini-key" type="password" autocomplete="off" />
+
+          <details>
+            <summary>Model</summary>
+            <label for="gemini-model">Transcription and summary</label>
+            <input id="gemini-model" list="gemini-models" spellcheck="false" />
+            <datalist id="gemini-models">
+              <option value="gemini-4-hydrogen"></option>
+              <option value="gemini-3.5-flash-lite"></option>
+            </datalist>
+          </details>
+        </section>
+
+        <label for="language">Summary language</label>
+        <select id="language">
+          <option value="auto">Same as the audio</option>
+          <option value="English">English</option>
+          <option value="Spanish">Spanish</option>
+          <option value="Portuguese">Portuguese</option>
+        </select>
+
+        <div class="actions">
+          <button type="submit">Save and check key</button>
+          <output id="status" role="status"></output>
+        </div>
+      </form>
+
+      <h2>Saved summaries</h2>
+      <p>
+        The last 200 summaries and transcripts stay on this computer, so a
+        message is only sent once.
+      </p>
+      <div class="actions">
+        <button id="clear" type="button" class="secondary">
+          Delete saved summaries
+        </button>
+        <output id="clear-status" role="status"></output>
+      </div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
